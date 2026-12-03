@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Last Words at One Percent — deterministic entry generator.
 
-Writes the single dying line of a phone battery at 1% to entry.txt.
-No network, no randomness, no clock: the same line every run.
+Writes the single dying line of a phone battery at 1% to entry.txt
+in $MAKEFUN_OUTPUT_DIR (/output). No network, no randomness, no clock:
+the same line every run.
 """
 import os
 import sys
@@ -10,7 +11,10 @@ import sys
 LINE = "I've been at 1% for twenty minutes. I'm not dying. I'm haunting you."
 
 def main():
-    out_dir = os.environ.get("OUTPUT_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "output"))
+    # Scoring sandbox: CWD is / and the repo is mounted read-only at /bot.
+    # The only writable output is $MAKEFUN_OUTPUT_DIR (i.e. /output).
+    # Never fall back to a directory inside the repo.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     text = LINE
